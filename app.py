@@ -28,7 +28,7 @@ feature_columns = artifacts["feature_columns"]
 
 def predict_prices(df_input):
     data = df_input.copy()
-    data[["Mileage_Km"]] = imputer.transform(data[["Mileage_Km"]])
+    data["Mileage_Km"] = data["Mileage_Km"].fillna(float(imputer.statistics_[0]))
     enc_df = pd.DataFrame(
         ohe.transform(data[cat_cols]),
         columns=ohe.get_feature_names_out(cat_cols),
